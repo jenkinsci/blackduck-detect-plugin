@@ -22,6 +22,8 @@ buildscript {
             resolutionStrategy.force 'org.codehaus.plexus:plexus-archiver:4.8.0'
             // CVE fix: plexus-utils 4.0.0 (from plexus-archiver) has known CVEs; 4.0.3 is the patch release
             resolutionStrategy.force 'org.codehaus.plexus:plexus-utils:4.0.3'
+            // CVE fix: zstd-jni 1.5.5-5 (from plexus-archiver 4.8.0 via maven-localizer-plugin) has known CVEs
+            resolutionStrategy.force 'com.github.luben:zstd-jni:1.6.0-2'
         }
     }
 }
@@ -40,9 +42,9 @@ configurations.all {
     resolutionStrategy.force 'com.blackduck.integration:integration-common:27.0.5'
     // CVE fix: jackson-core 2.14.0 (via zjsonpatch->integration-common) has known CVEs;
     // all three Jackson artifacts must stay in sync
-    resolutionStrategy.force 'com.fasterxml.jackson.core:jackson-core:2.22.4'
-    resolutionStrategy.force 'com.fasterxml.jackson.core:jackson-databind:2.22.4'
-    resolutionStrategy.force 'com.fasterxml.jackson.core:jackson-annotations:2.22'
+    resolutionStrategy.force 'com.fasterxml.jackson.core:jackson-core:2.23.1'
+    resolutionStrategy.force 'com.fasterxml.jackson.core:jackson-databind:2.23.1'
+    resolutionStrategy.force 'com.fasterxml.jackson.core:jackson-annotations:2.23'
     // antlr4-runtime is a transitive dep via org.tomlj:tomlj; 4.11.1 has CVE-2026-13500
     resolutionStrategy.force 'org.antlr:antlr4-runtime:4.13.2'
     // CVE fix: plexus-utils 4.0.0 (from plexus-archiver) has known CVEs; 4.0.3 is the patch release
@@ -50,6 +52,8 @@ configurations.all {
     // CVE fix: commons-beanutils 1.9.4 (from jenkins-core via stapler/json-lib/commons-jelly) has known CVEs;
     // 1.11.0 fixes it; force makes it definitive across all configurations
     resolutionStrategy.force 'commons-beanutils:commons-beanutils:1.11.0'
+    // CVE fix: zstd-jni 1.5.5-5 (from plexus-archiver 4.8.0) has known CVEs; upgrade to latest release
+    resolutionStrategy.force 'com.github.luben:zstd-jni:1.6.0-2'
 }
 
 def internalRepoHost = System.getenv("SNPS_INTERNAL_ARTIFACTORY")
